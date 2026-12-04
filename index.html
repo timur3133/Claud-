@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumiere — корейская косметика оптом</title>
+<meta name="description" content="Оптовые поставки корейской косметики напрямую от производителей. Доставка в любую точку мира.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="nav__brand" href="#top">
+    <span class="nav__star" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><use href="#star"/></svg>
+    </span>
+    <span>Lumiere</span>
+  </a>
+  <nav class="nav__links">
+    <a href="#about">О нас</a>
+    <a href="#globe">География</a>
+    <a href="#catalog">Ассортимент</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a class="btn btn--small" href="#contacts">Получить прайс</a>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__text reveal">
+      <p class="eyebrow">K-Beauty · Оптовые поставки из Кореи</p>
+      <h1>Корейская косметика <em>оптом</em> — с доставкой в любую точку мира</h1>
+      <p class="lead">Работаем напрямую с производителями и дистрибьюторами Южной Кореи. Подбираем ассортимент, проверяем сертификаты, упаковываем и привозим партию туда, где она нужна вам.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#contacts">Связаться с нами</a>
+        <a class="btn btn--ghost" href="#globe">Куда доставляем</a>
+      </div>
+    </div>
+    <div class="hero__logo reveal" aria-label="Логотип Lumiere">
+      <div class="logo-orbit" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <img src="assets/logo.png" alt="Lumiere Design Studio" class="logo-img">
+      <div class="logo-shine" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-head reveal">
+      <p class="eyebrow">Коротко о нас</p>
+      <h2>Привезём любую партию — от одной коробки до контейнера</h2>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b data-count="300">0</b><span>корейских брендов</span></div>
+      <div class="stat reveal"><b data-count="60">0</b><span>стран доставки</span></div>
+      <div class="stat reveal"><b data-count="7" data-suffix="–14">0</b><span>дней — средний срок</span></div>
+      <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>оригинальная продукция</span></div>
+    </div>
+    <div class="features">
+      <article class="feature reveal">
+        <div class="feature__icon"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div>
+        <h3>Прямые поставки</h3>
+        <p>Закупаем у производителей в Сеуле, Пусане и Инчхоне — без лишних посредников и наценок.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
+        <h3>Любая точка мира</h3>
+        <p>Авиа, море, авто и ж/д. Берём на себя таможенное оформление и доставку до вашего склада.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <h3>Документы и сертификаты</h3>
+        <p>Предоставляем сертификаты, декларации и всю документацию для легальной продажи.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M8 7V4h8v3"/><path d="M4 12h16"/></svg></div>
+        <h3>Гибкий минимальный заказ</h3>
+        <p>Подходит и для небольших магазинов, и для крупных сетей. Сборные и монобрендовые партии.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- GLOBE -->
+  <section class="globe-section" id="globe">
+    <div class="globe-section__text reveal">
+      <p class="eyebrow">География доставки</p>
+      <h2>Из Сеула — к вам</h2>
+      <p>Покрутите глобус: золотые линии показывают направления, куда мы уже отправляем грузы. Не нашли свой город? Напишите — доставим и туда.</p>
+      <ul class="routes" id="routes"></ul>
+      <p class="hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v6m0-2a2 2 0 014 0v3m0-1a2 2 0 014 0v4a7 7 0 01-7 7h-1a7 7 0 01-6-3.4L4 14a2 2 0 013.4-2L9 14"/></svg>
+        Перетаскивайте глобус мышью или пальцем, колесо — масштаб
+      </p>
+    </div>
+    <div class="globe-wrap reveal">
+      <canvas id="globe-canvas" aria-label="Интерактивный глобус с маршрутами доставки"></canvas>
+      <div class="globe-tip" id="globe-tip"></div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="catalog" id="catalog">
+    <div class="section-head reveal">
+      <p class="eyebrow">Ассортимент</p>
+      <h2>Всё, что ищут ваши покупатели</h2>
+    </div>
+    <div class="cats">
+      <div class="cat reveal"><span class="cat__emoji">💧</span><h3>Уход за лицом</h3><p>Тонеры, эссенции, сыворотки, кремы</p></div>
+      <div class="cat reveal"><span class="cat__emoji">🌸</span><h3>Тканевые маски</h3><p>Маски, патчи, ночные маски</p></div>
+      <div class="cat reveal"><span class="cat__emoji">☀️</span><h3>Солнцезащита</h3><p>SPF-кремы, стики, флюиды</p></div>
+      <div class="cat reveal"><span class="cat__emoji">💄</span><h3>Декоративная</h3><p>Кушоны, тинты, тушь</p></div>
+      <div class="cat reveal"><span class="cat__emoji">🧴</span><h3>Волосы и тело</h3><p>Шампуни, бальзамы, лосьоны</p></div>
+      <div class="cat reveal"><span class="cat__emoji">🎁</span><h3>Под ваш бренд</h3><p>Private label и OEM-производство</p></div>
+    </div>
+
+    <ol class="steps">
+      <li class="reveal"><b>01</b><h4>Заявка</h4><p>Пишете нам удобным способом</p></li>
+      <li class="reveal"><b>02</b><h4>Прайс и подбор</h4><p>Отправляем каталог и считаем партию</p></li>
+      <li class="reveal"><b>03</b><h4>Закупка</h4><p>Выкупаем и проверяем товар в Корее</p></li>
+      <li class="reveal"><b>04</b><h4>Доставка</h4><p>Привозим до двери с документами</p></li>
+    </ol>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="contacts" id="contacts">
+    <div class="section-head reveal">
+      <p class="eyebrow">Способы связи</p>
+      <h2>Напишите нам — ответим в течение часа</h2>
+    </div>
+
+    <!-- Замените ссылки и номера на свои -->
+    <div class="channels">
+      <a class="channel channel--wa reveal" href="https://wa.me/820000000000" target="_blank" rel="noopener">
+        <span class="channel__icon">
+          <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11.5 9.5c.4-.4 1-.4 1.3 0l1.4 2.2c.2.4.2.9-.1 1.2l-.8.9c.9 1.9 2.4 3.4 4.3 4.3l.9-.8c.3-.3.8-.3 1.2-.1l2.2 1.4c.4.3.4.9 0 1.3l-1 1c-.8.8-2 1-3 .6-3.4-1.4-6.1-4.1-7.5-7.5-.4-1-.2-2.2.6-3z" fill="currentColor"/></svg>
+        </span>
+        <span class="channel__name">WhatsApp</span>
+        <span class="channel__val">+82 00 0000 0000</span>
+      </a>
+      <a class="channel channel--tg reveal" href="https://t.me/your_username" target="_blank" rel="noopener">
+        <span class="channel__icon">
+          <svg viewBox="0 0 32 32"><path d="M28 5L3.5 14.5c-1 .4-1 1.8 0 2.1l6 2 2.3 7.2c.3.9 1.4 1.2 2.1.5l3.4-3.2 6.3 4.6c.8.6 1.9.1 2.1-.8L30 6.6c.3-1.1-.9-2-2-1.6z" fill="currentColor"/><path d="M10 18.5l13-9-10 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="channel__name">Telegram</span>
+        <span class="channel__val">@your_username</span>
+      </a>
+      <a class="channel channel--kakao reveal" href="https://open.kakao.com/" target="_blank" rel="noopener">
+        <span class="channel__icon">
+          <svg viewBox="0 0 32 32"><path d="M16 5C9 5 3.5 9.3 3.5 14.6c0 3.4 2.3 6.4 5.7 8.1l-1.2 4.4c-.1.4.4.7.7.5l5.2-3.4c.7.1 1.4.1 2.1.1 7 0 12.5-4.3 12.5-9.7S23 5 16 5z" fill="currentColor"/><text x="16" y="17.6" text-anchor="middle" font-size="6.2" font-weight="800" font-family="Arial, sans-serif" fill="#FEE500">TALK</text></svg>
+        </span>
+        <span class="channel__name">KakaoTalk</span>
+        <span class="channel__val">ID: your_id</span>
+      </a>
+      <a class="channel channel--ig reveal" href="https://instagram.com/" target="_blank" rel="noopener">
+        <span class="channel__icon">
+          <svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="22.4" cy="9.6" r="1.5" fill="currentColor"/></svg>
+        </span>
+        <span class="channel__name">Instagram</span>
+        <span class="channel__val">@your_account</span>
+      </a>
+      <a class="channel channel--mail reveal" href="mailto:info@example.com">
+        <span class="channel__icon">
+          <svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 9l11 8 11-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="channel__name">E-mail</span>
+        <span class="channel__val">info@example.com</span>
+      </a>
+      <a class="channel channel--phone reveal" href="tel:+820000000000">
+        <span class="channel__icon">
+          <svg viewBox="0 0 32 32"><path d="M9.5 4.5c.6-.6 1.6-.5 2.1.2l2.6 3.7c.4.6.3 1.4-.2 1.9l-1.6 1.6a16 16 0 007.6 7.6l1.6-1.6c.5-.5 1.3-.6 1.9-.2l3.7 2.6c.7.5.8 1.5.2 2.1l-2 2c-1.3 1.3-3.3 1.7-5 1A26 26 0 016.5 11.4c-.7-1.7-.3-3.7 1-5z" fill="currentColor"/></svg>
+        </span>
+        <span class="channel__name">Телефон</span>
+        <span class="channel__val">+82 00 0000 0000</span>
+      </a>
+    </div>
+
+    <form class="form reveal" id="lead-form">
+      <h3>Или оставьте заявку</h3>
+      <div class="form__row">
+        <input name="name" placeholder="Ваше имя" required>
+        <input name="contact" placeholder="Телефон / Telegram / e-mail" required>
+      </div>
+      <div class="form__row">
+        <input name="city" placeholder="Город и страна доставки">
+        <select name="volume">
+          <option>Объём партии</option>
+          <option>До $1 000</option>
+          <option>$1 000 – $5 000</option>
+          <option>$5 000 – $20 000</option>
+          <option>Более $20 000</option>
+        </select>
+      </div>
+      <textarea name="msg" rows="3" placeholder="Какие бренды или категории интересуют?"></textarea>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="form__note">Нажимая кнопку, вы откроете письмо в почтовой программе с заполненной заявкой.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <img src="assets/logo.png" alt="" class="footer__logo">
+  <p>© <span id="year"></span> Lumiere. Корейская косметика оптом с доставкой по всему миру.</p>
+</footer>
+
+<!-- Floating animated contact button -->
+<a class="fab" href="#contacts" aria-label="Связаться">
+  <span class="fab__ring"></span><span class="fab__ring"></span>
+  <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-5A8 8 0 1121 12z"/></svg>
+</a>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="star" viewBox="0 0 100 100">
+      <path d="M50 0L56 44L100 50L56 56L50 100L44 56L0 50L44 44Z" fill="currentColor"/>
+      <path d="M50 18L54 46L82 50L54 54L50 82L46 54L18 50L46 46Z" fill="currentColor" transform="rotate(45 50 50)" opacity=".8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="assets/vendor/d3-array.min.js"></script>
+<script src="assets/vendor/d3-geo.min.js"></script>
+<script src="assets/vendor/topojson-client.min.js"></script>
+<script src="assets/vendor/world-110m.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
