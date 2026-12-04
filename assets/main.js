@@ -31,8 +31,9 @@
   document.getElementById("lead-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
-    const body = `Имя: ${f.get("name")}\nКонтакт: ${f.get("contact")}\nГород: ${f.get("city")}\nОбъём: ${f.get("volume")}\n\n${f.get("msg")}`;
-    location.href = "mailto:info@example.com?subject=" + encodeURIComponent("Заявка на опт") + "&body=" + encodeURIComponent(body);
+    const t = window.i18n.t;
+    const body = `${t("Имя")}: ${f.get("name")}\n${t("Контакт")}: ${f.get("contact")}\n${t("Город")}: ${f.get("city")}\n${t("Объём")}: ${f.get("volume")}\n\n${f.get("msg")}`;
+    location.href = "mailto:info@example.com?subject=" + encodeURIComponent(t("Заявка на опт")) + "&body=" + encodeURIComponent(body);
   });
 
   /* ---------- Globe ---------- */
@@ -62,12 +63,18 @@
     city.offset = i * 0.37;
   });
 
+  const tr = (s) => window.i18n.t(s);
   const routesEl = document.getElementById("routes");
   CITIES.forEach((city) => {
     const li = document.createElement("li");
-    li.textContent = city.name;
+    li.textContent = tr(city.name);
     li.addEventListener("click", () => focusOn(city, li));
     routesEl.appendChild(li);
+    city.li = li;
+  });
+  document.addEventListener("langchange", () => {
+    CITIES.forEach((city) => { city.li.textContent = tr(city.name); });
+    tip.style.opacity = 0;
   });
 
   const world = window.WORLD;
@@ -81,6 +88,7 @@
   let rotation = [-SEOUL.c[0] + 30, -SEOUL.c[1] + 10, 0];
   let velocity = [0.12, 0];
   let zoom = 1, size = 0, dpr = 1;
+  let hovered = null;
   let dragging = false, last = null, lastMoveT = 0, target = null, highlighted = null;
 
   function resize() {
@@ -160,7 +168,7 @@
     if (isHome || city === highlighted) {
       ctx.font = `600 ${isHome ? 13 : 12}px Inter, system-ui, sans-serif`;
       ctx.fillStyle = "#fff"; ctx.textAlign = "left";
-      ctx.fillText(isHome ? "Сеул · склад" : city.name, x + r + 6, y + 4);
+      ctx.fillText(isHome ? tr("Сеул · склад") : tr(city.name), x + r + 6, y + 4);
     }
   }
 
@@ -226,7 +234,7 @@
   function hover(e) {
     const r = canvas.getBoundingClientRect();
     const mx = e.clientX - r.left, my = e.clientY - r.top;
-    let found = null;
+    let found = null; hovered = null;
     [SEOUL, ...CITIES].forEach((c) => {
       if (!visible(c.c)) return;
       const [x, y] = projection(c.c);
@@ -234,7 +242,8 @@
     });
     if (found) {
       const [x, y] = projection(found.c);
-      tip.textContent = found === SEOUL ? "Сеул — наш склад" : "Сеул → " + found.name;
+      hovered = found;
+      tip.textContent = found === SEOUL ? tr("Сеул — наш склад") : tr("Сеул") + " → " + tr(found.name);
       tip.style.left = x + "px"; tip.style.top = y + "px"; tip.style.opacity = 1;
       canvas.style.cursor = "pointer";
     } else {
@@ -242,9 +251,6 @@
     }
   }
   canvas.addEventListener("click", (e) => {
-    if (canvas.style.cursor !== "pointer") return;
-    const name = tip.textContent.split("→ ")[1];
-    const city = CITIES.find((c) => c.name === name);
-    if (city) focusOn(city, [...routesEl.children].find((li) => li.textContent === name));
+    if (hovered && hovered !== SEOUL) focusOn(hovered, hovered.li);
   });
 })();
