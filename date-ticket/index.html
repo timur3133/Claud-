@@ -71,13 +71,56 @@ img{max-width:100%}
 .screen.enter-back{animation:inL .3s var(--ease)}
 @keyframes inR{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 @keyframes inL{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
-/* 종이 티켓이 접혀 있다가 펼쳐지는 느낌 */
-.screen.unfold{transform-origin:50% 0;animation:unfold .34s cubic-bezier(.25,.8,.25,1)}
-.screen.unfold::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:20px;
-  background:linear-gradient(180deg,rgba(94,18,56,.18),rgba(94,18,56,0) 55%);animation:crease .34s ease-out forwards}
-@keyframes unfold{from{opacity:.25;transform:perspective(1100px) rotateX(-78deg)}55%{opacity:1}to{opacity:1;transform:none}}
-@keyframes crease{from{opacity:1}to{opacity:0}}
-.screen.unfold{position:relative}
+.screen.fade-in{animation:fadeIn .26s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- 티켓 열기: 봉투가 열리고 티켓이 다가오는 단 하나의 3D 장면 (1.85초) ---------- */
+.opening{position:fixed;inset:0;z-index:6;display:grid;place-items:center;overflow:hidden;cursor:pointer;
+  background:radial-gradient(90% 70% at 50% 45%,rgba(245,233,242,.97),rgba(201,170,204,.97) 70%,rgba(169,139,174,.98));opacity:0}
+.opening.play{animation:rvBg .25s ease forwards}
+.opening.out{animation:rvOut .35s ease forwards}
+@keyframes rvBg{to{opacity:1}}
+@keyframes rvOut{from{opacity:1}to{opacity:0}}
+.rv-cam{perspective:1100px;perspective-origin:50% 40%}
+.opening.play .rv-cam{animation:push 1.85s cubic-bezier(.45,0,.2,1) both}
+@keyframes push{from{transform:scale(.94)}to{transform:scale(1.07)}}
+.env3d{position:relative;width:min(300px,78vw);aspect-ratio:3/2;transform-style:preserve-3d;transform:rotateX(10deg)}
+.opening.play .env3d{animation:focusIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes focusIn{from{transform:translate3d(0,26px,-180px) rotateX(22deg)}to{transform:rotateX(10deg)}}
+/* 흐림·투명도는 평면 레이어에만 줘요 (3D 컨테이너에 주면 깊이가 납작해져요) */
+.opening.play .env-tk,.opening.play .env-flap i{animation:blurIn .45s ease-out both}
+@keyframes blurIn{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:blur(0)}}
+.env3d .pp{position:absolute;inset:0;border-radius:10px;transform-style:preserve-3d}
+.env-back{background:repeating-linear-gradient(45deg,#7A1E4C 0 8px,#6C1843 8px 16px);box-shadow:0 18px 34px rgba(70,20,60,.35)}
+.env-front{transform:translateZ(3px);background:linear-gradient(180deg,#EADBEA,#DCC6DD);
+  clip-path:polygon(0 0,50% 64%,100% 0,100% 100%,0 100%);box-shadow:inset 0 -2px 0 rgba(122,30,76,.15)}
+.env-front::before{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 49.6%,rgba(122,30,76,.18) 50%,transparent 50.6%),linear-gradient(62deg,transparent 49.6%,rgba(122,30,76,.18) 50%,transparent 50.6%)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:64%;transform-origin:50% 0;transform:translateZ(4px);transform-style:preserve-3d}
+.opening.play .env-flap{animation:flap .42s cubic-bezier(.5,0,.3,1) .42s both}
+@keyframes flap{from{transform:translateZ(4px) rotateX(0)}to{transform:translateZ(4px) rotateX(-178deg)}}
+.env-flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env-flap .ff{background:linear-gradient(180deg,#E3D0E4,#D3BAD5)}
+.env-flap .fb{transform:rotateX(180deg);background:repeating-linear-gradient(45deg,#83244F 0 8px,#74194A 8px 16px)}
+.seal{position:absolute;left:50%;top:100%;width:46px;height:46px;margin:-30px 0 0 -23px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#A8335F,#7A1E4C 60%,#5E1238);box-shadow:0 3px 8px rgba(60,10,40,.4),inset 0 0 0 3px rgba(255,255,255,.12);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(1px)}
+.seal svg{width:22px;height:20px;color:#F4D9A0}
+.opening.play .seal{animation:sealOff .2s ease .36s both}
+@keyframes sealOff{to{opacity:0;transform:translateZ(1px) scale(.7)}}
+.env-tk{position:absolute;left:7%;right:7%;top:8%;bottom:6%;transform:translateZ(1.5px);border-radius:10px;
+  background:var(--paper-hi);box-shadow:0 0 0 1.5px rgba(122,30,76,.35) inset,0 10px 24px rgba(60,10,40,.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;color:var(--ink)}
+.opening.play .env-tk{animation:blurIn .45s ease-out both,tkOut 1.85s cubic-bezier(.3,.6,.2,1) both}
+@keyframes tkOut{0%,46%{transform:translate3d(0,0,1.5px)}70%{transform:translate3d(0,-74%,6px)}100%{transform:translate3d(0,-18%,190px) rotateX(-10deg)}}
+.env-tk small{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--plum)}
+.env-tk b{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.2;word-break:keep-all}
+.env-tk span{font-size:12px;color:var(--muted)}
+.env-tk svg{width:16px;height:14px;color:var(--plum);margin-top:2px}
+.opening.play .env-back,.opening.play .env-front{animation:blurIn .45s ease-out both,envAway .5s ease-in 1.3s forwards}
+@keyframes envAway{to{opacity:0;filter:blur(3px);transform:translate3d(0,46px,-40px)}}
+.opening.play .env-flap{animation:flap .42s cubic-bezier(.5,0,.3,1) .42s both}
+.opening.play .env-flap i{animation:blurIn .45s ease-out both,flapAway .5s ease-in 1.3s forwards}
+@keyframes flapAway{from{opacity:1}to{opacity:0}}
 
 .title{font-family:var(--serif);font-weight:700;font-size:clamp(28px,8.4vw,36px);line-height:1.28;text-align:center;letter-spacing:-.01em;word-break:keep-all;text-wrap:balance;color:var(--ink);margin-top:2px}
 .title:focus{outline:none}
@@ -190,15 +233,8 @@ img{max-width:100%}
 .glow{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;mix-blend-mode:screen;
   background:radial-gradient(circle,rgba(255,224,150,.95) 0,rgba(255,180,70,.55) 35%,rgba(255,160,60,0) 70%);animation:flicker 2.4s ease-in-out infinite}
 .glow.sm{width:10px;height:10px;margin:-5px 0 0 -5px}
+.glow.lg{width:28px;height:28px;margin:-14px 0 0 -14px}
 @keyframes flicker{0%,100%{opacity:.55}18%{opacity:.95}34%{opacity:.7}52%{opacity:1}70%{opacity:.6}86%{opacity:.9}}
-.rain{position:absolute;left:0;right:0;top:0;height:78%;mix-blend-mode:screen;opacity:.55;
-  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.rain i{position:absolute;inset:0;background-repeat:repeat;animation:fall 2.2s linear infinite}
-.rain i:first-child{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg stroke='%23fff' stroke-linecap='round' stroke-opacity='.8'%3E%3Cpath d='M8 4v7M31 40v9M52 12v6M70 58v8M84 26v6M18 66v7M44 78v6'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.7'%3E%3Ccircle cx='60' cy='30' r='1.3'/%3E%3Ccircle cx='24' cy='22' r='1.1'/%3E%3Ccircle cx='78' cy='80' r='1.2'/%3E%3C/g%3E%3C/svg%3E");background-size:90px 90px}
-.rain i:last-child{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg stroke='%23fff' stroke-linecap='round' stroke-opacity='.55'%3E%3Cpath d='M14 20v10M50 70v12M90 8v9M106 92v10M66 34v8M30 100v9'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px;animation-duration:3.4s}
-@keyframes fall{from{background-position:0 0}to{background-position:0 120px}}
-.rain i:first-child{animation-name:fall90}
-@keyframes fall90{from{background-position:0 0}to{background-position:0 90px}}
 .cats-small{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:14px;height:96px}
 .cats-small img{height:96px;width:auto;-webkit-mask-image:radial-gradient(65% 70% at 50% 55%,#000 60%,transparent 100%);mask-image:radial-gradient(65% 70% at 50% 55%,#000 60%,transparent 100%)}
 .cats-small .side{width:70px;height:40px;color:var(--gold);align-self:center}
@@ -283,7 +319,7 @@ img{max-width:100%}
 .sheet.on{display:flex}
 .sheet img{max-width:100%;max-height:68vh;border-radius:14px}
 .sheet p{font-size:14px;text-align:center}
-.sheet .btn{max-width:320px}
+.sheet .btn{max-width:320px;text-decoration:none}
 .sheet .btn.ghost{background:transparent;color:#fff;box-shadow:0 0 0 1.5px #fff inset}
 
 /* 키가 작은 휴대폰: 간격을 줄여 버튼이 첫 화면에 들어오게 */
@@ -309,6 +345,7 @@ img{max-width:100%}
 /* 동작 줄이기: 모든 움직임을 끄고 최종 상태만 보여 줘요 */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .screen.fade-in{animation:fadeIn .26s ease both!important}
 }
 </style>
 </head>
@@ -461,8 +498,8 @@ img{max-width:100%}
     </div>
     <p class="note" id="send-status" role="status"></p>
     <div class="stack push">
-      <button class="btn" id="b-reply">카카오톡으로 보내기<svg><use href="#i-next"/></svg></button>
-      <button class="btn ghost" id="b-img">티켓 이미지로 저장</button>
+      <button class="btn" id="b-share">공유하기<svg><use href="#i-next"/></svg></button>
+      <button class="btn ghost" id="b-img">티켓 이미지 저장</button>
     </div>
   </section>
 
@@ -471,7 +508,7 @@ img{max-width:100%}
     <div class="title-wrap"><h2 class="title" id="h-view" tabindex="-1"><span id="v-name"></span> 님의 답장이<br>도착했어요</h2><svg class="orn" aria-hidden="true"><use href="#i-orn"/></svg></div>
     <div id="v-ticket"></div>
     <div class="stack push">
-      <button class="btn ghost" id="b-img2">티켓 이미지로 저장</button>
+      <button class="btn ghost" id="b-img2">티켓 이미지 저장</button>
       <button class="btn" id="b-new">나도 초대장 만들기<svg><use href="#i-next"/></svg></button>
     </div>
   </section>
@@ -554,6 +591,17 @@ img{max-width:100%}
   <footer class="logo"><img src="assets/lumiere-logo.png" alt="Lumiere Design Studio" width="520" height="464"></footer>
 </main>
 
+<div class="opening" id="reveal" hidden>
+  <div class="rv-cam" aria-hidden="true">
+    <div class="env3d">
+      <div class="pp env-back"></div>
+      <div class="env-tk"><small>DATE TICKET · ADMIT TWO</small><span>To.</span><b id="rv-name"></b><span id="rv-from"></span><svg><use href="#i-heart"/></svg></div>
+      <div class="pp env-front"></div>
+      <div class="env-flap"><i class="ff"></i><i class="fb"></i><span class="seal"><svg><use href="#i-heart"/></svg></span></div>
+    </div>
+  </div>
+  <p class="sr" id="rv-live" aria-live="polite"></p>
+</div>
 <div class="bsheet" id="agree-sheet" role="dialog" aria-modal="true" aria-labelledby="ag-title">
   <div class="bs-panel">
     <h3 id="ag-title">시작하기 전에 동의해 주세요</h3>
@@ -575,7 +623,8 @@ img{max-width:100%}
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-label="티켓 이미지">
   <img id="sheet-img" alt="데이트 티켓">
-  <p>이미지를 길게 눌러 저장하세요</p>
+  <p>이미지를 길게 눌러 사진에 저장하세요</p>
+  <a class="btn" id="sheet-dl" download="date-ticket.png" hidden>이미지 다운로드</a>
   <button class="btn" id="sheet-share" hidden>공유 / 저장하기</button>
   <button class="btn ghost" id="sheet-close">닫기</button>
 </div>
@@ -602,12 +651,12 @@ var KAKAO_SDK = "https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js";
 var GIF_MS = 6600;   /* cat-wizard.gif: 132프레임 × 50ms */
 
 var PLACES = [
-  {nm:"벚꽃 호숫가 산책로", al:"벚꽃이 핀 호숫가 산책로. 저녁 등불이 물가를 따라 켜져 있어요", src:"assets/place-lake.webp", w:415, h:136,
-    fx:'<span class="fx"><i class="glow" style="left:50.1%;top:83%"></i><i class="glow" style="left:17.8%;top:75%;animation-delay:-.7s;animation-duration:2.9s"></i><i class="glow" style="left:58.3%;top:95%;animation-delay:-1.3s"></i><i class="glow sm" style="left:41.9%;top:69%;animation-delay:-.4s;animation-duration:2s"></i><i class="glow sm" style="left:19.5%;top:68%;animation-delay:-1.8s"></i><i class="glow sm" style="left:79.5%;top:63%;animation-delay:-1s;animation-duration:3.2s"></i><i class="glow sm" style="left:94.5%;top:63%;animation-delay:-2.2s"></i></span>'},
-  {nm:"비 오는 창가 카페", al:"비가 내리는 창가 카페. 테이블 위에 라테 두 잔과 작은 꽃병이 놓여 있어요", src:"assets/place-cafe.webp", w:432, h:130,
-    fx:'<span class="fx"><span class="rain"><i></i><i></i></span></span>'},
-  {nm:"야경 루프탑 레스토랑", al:"서울 야경이 내려다보이는 루프탑 레스토랑. 촛불과 와인잔이 놓인 테이블이 있어요", src:"assets/place-rooftop.webp", w:432, h:139,
-    fx:'<span class="fx"><i class="glow" style="left:49.8%;top:83%"></i><i class="glow" style="left:57.2%;top:88%;animation-delay:-1.1s;animation-duration:2s"></i><i class="glow sm" style="left:78.7%;top:69%;animation-delay:-.5s;animation-duration:3.4s"></i><i class="glow sm" style="left:16.4%;top:63%;animation-delay:-2s;animation-duration:2.8s"></i><i class="glow sm" style="left:71.3%;top:68%;animation-delay:-1.6s;animation-duration:3.1s"></i></span>'}
+  {nm:"한강 산책로", al:"가로등이 켜진 한강 산책로. 강 건너 서울 야경과 남산타워가 보여요", src:"assets/place-river.webp", w:1200, h:400,
+    fx:'<span class="fx"><i class="glow lg" style="left:13.4%;top:50.4%"></i><i class="glow" style="left:20.1%;top:51.8%;animation-delay:-.8s;animation-duration:2.9s"></i><i class="glow sm" style="left:26%;top:52.9%;animation-delay:-1.5s"></i></span>'},
+  {nm:"창가 카페", al:"창가 자리의 아늑한 카페 테이블. 라테 두 잔 너머로 노을빛 도시 불빛이 번져요", src:"assets/place-cafe.webp", w:1200, h:400,
+    fx:'<span class="fx"><i class="glow" style="left:80%;top:76%"></i></span>'},
+  {nm:"야경 창가 레스토랑", al:"서울 야경과 남산타워가 내려다보이는 창가 레스토랑. 촛불과 와인잔 두 개가 놓인 저녁 테이블이에요", src:"assets/place-dinner.webp", w:1200, h:400,
+    fx:'<span class="fx"><i class="glow" style="left:48.5%;top:63.5%"></i><i class="glow" style="left:51.5%;top:66.5%;animation-delay:-1.1s;animation-duration:2s"></i></span>'}
 ];
 var TIMES = ["11:00","13:00","15:00","17:30","19:00","21:00"];
 var DOW = ["일","월","화","수","목","금","토"];
@@ -701,11 +750,14 @@ function show(id,o){
   o=o||{};
   var prev=cur; cur=id;
   document.querySelectorAll(".screen").forEach(function(s){
-    s.classList.remove("enter-fwd","enter-back","unfold");
+    s.classList.remove("enter-fwd","enter-back","fade-in");
     s.classList.toggle("on",s.id===id);
   });
   var el=$(id);
-  if(prev&&prev!==id&&!reduced()){void el.offsetWidth;el.classList.add(o.anim==="unfold"?"unfold":o.back?"enter-back":"enter-fwd")}
+  if(prev&&prev!==id&&o.anim!=="none"){
+    var cls=o.anim==="fade"?"fade-in":reduced()?"":o.back?"enter-back":"enter-fwd";
+    if(cls){void el.offsetWidth;el.classList.add(cls)}
+  }
   if(prev!==id){try{if(o.replace)history.replaceState({s:id},"");else if(o.push!==false)history.pushState({s:id},"")}catch(e){useHist=false}}
   $("back").hidden=NOBACK.indexOf(id)>=0; $("card").classList.toggle("has-back",!$("back").hidden);
   if(id!=="m-code") closeAgree();
@@ -753,9 +805,26 @@ function endIntro(now){
   fr.classList.add("settle");
   setTimeout(function(){g.remove();fr.classList.remove("settle")},700);
 }
+/* 티켓 열기: 봉투가 또렷해지고, 카메라가 살짝 다가가고, 덮개가 열리고, 이름이 적힌 티켓이 앞으로 나와요.
+   소리는 자동으로 나지 않아요. 동작 줄이기에서는 짧은 페이드만 써요. */
+var opening=false;
 $("b-open").onclick=function(){
-  startMusic(); sfx.swoosh();
-  go("g-when",{anim:"unfold"});
+  if(opening) return;
+  if(reduced()){go("g-when",{anim:"fade"});return}
+  opening=true;
+  var rv=$("reveal"), name=S.to?S.to+" 님":"당신";
+  $("rv-name").textContent=name;
+  $("rv-from").textContent=(S.from||"누군가")+" 님이 준비한 데이트";
+  $("rv-live").textContent=name+"에게 온 데이트 티켓을 열었어요";
+  rv.hidden=false; rv.classList.remove("out"); void rv.offsetWidth; rv.classList.add("play");
+  var t1=setTimeout(finish,1500);
+  function finish(){
+    clearTimeout(t1); rv.onclick=null;
+    go("g-when",{anim:"none"});
+    rv.classList.add("out");
+    setTimeout(function(){rv.hidden=true;rv.classList.remove("play","out");opening=false},350);
+  }
+  rv.onclick=finish;   /* 탭하면 바로 다음 단계로 */
 };
 
 /* ================= 2. 날짜와 시간 ================= */
@@ -849,6 +918,7 @@ function enterDone(){
   if(!reduced()){void c.offsetWidth;c.classList.add("go")}
   sfx.chime();
   sendReply();
+  prepareShare();
 }
 function replyText(d){
   var p=placeOf(d);
@@ -858,25 +928,42 @@ function sendReply(){
   var st=$("send-status"), d=ticketData(), key=JSON.stringify(d), body={id:S.id,phone:S.phone,d:d};
   var who=S.from?S.from+"님":"초대한 사람";
   if(!ALIMTALK_READY){
-    st.textContent="티켓은 자동으로 가지 않아요. 아래 버튼으로 "+who+"에게 보내 주세요.";
-    $("b-reply").hidden=false;
+    st.textContent="티켓은 자동으로 가지 않아요. ‘공유하기’로 "+who+"에게 보내 주세요.";
     if((S.id||S.phone)&&key!==sentKey){sentKey=key;api("POST","/api/reply",body)}
     return;
   }
-  $("b-reply").hidden=true;
   if(!(S.id||S.phone)){st.textContent="";return}
   if(key===sentKey){st.textContent=who+" 카톡으로 티켓을 보냈어요.";return}
   st.textContent="답장을 보내는 중…";
   api("POST","/api/reply",body).then(function(r){
     if(r.ok){sentKey=key;st.textContent=who+" 카톡으로 티켓을 보냈어요."}
-    else{st.textContent=r.msg||"자동 전송에 실패했어요. 아래 버튼으로 직접 보내 주세요.";$("b-reply").hidden=false}
+    else st.textContent=r.msg||"자동 전송에 실패했어요. ‘공유하기’로 직접 보내 주세요.";
   });
 }
-$("b-reply").onclick=function(){
-  var d=ticketData();
-  share({title:"데이트 티켓",text:replyText(d),url:BASE+"?t="+enc(d),button:"티켓 보기"});
+/* 공유하기: 카카오 → 휴대폰 공유창(티켓 이미지 포함) → 내용 복사 순서로 시도해요.
+   공유창은 탭 직후에 열어야 해서, 확정 화면에 들어올 때 이미지를 미리 만들어 둬요. */
+var shareFile=null, shareKey="";
+function prepareShare(){
+  shareFile=null;
+  var d=ticketData(), key=JSON.stringify(d); shareKey=key;
+  makeTicketCanvas(d).then(function(cv){
+    if(!cv||!cv.toBlob||!window.File) return;
+    cv.toBlob(function(b){if(b&&JSON.stringify(ticketData())===key)shareFile=new File([b],"date-ticket.png",{type:"image/png"})},"image/png");
+  });
+}
+function shareUrl(d){return inViewer?"":BASE+"?t="+enc(d)}
+$("b-share").onclick=function(){
+  var d=ticketData(), text=replyText(d), url=shareUrl(d);
+  var fallback=function(){copy(text+(url?"\n"+url:""),"티켓 내용을 복사했어요. 카카오톡에 붙여 넣어 보내세요")};
+  if(KAKAO_JS_KEY&&url){share({title:"데이트 티켓",text:text,url:url,button:"티켓 보기"});return}
+  if(navigator.share){
+    var o={title:"데이트 티켓",text:text+(url?"\n"+url:"")};
+    try{if(shareFile&&navigator.canShare&&navigator.canShare({files:[shareFile]}))o.files=[shareFile]}catch(e){}
+    try{navigator.share(o).catch(function(e){if(e&&e.name==="AbortError")return;fallback()})}catch(e){fallback()}
+    return;
+  }
+  fallback();
 };
-
 /* 고르던 내용은 이 브라우저 탭에 남겨서, 뒤로 가거나 새로고침해도 그대로예요 */
 function selKey(){return "lm-sel-"+(S.id||S.phone||"demo")}
 function saveSel(){ssSet(selKey(),JSON.stringify({d:S.d,h:S.h,pl:S.pl}))}
@@ -1053,13 +1140,17 @@ function drawTicket(d,photo,logo){
   if(logo){var lw=190,lh=lw*logo.height/logo.width;c.drawImage(logo,360-lw/2,y+h-lh-40,lw,lh)}
   return cv;
 }
-function openImage(d){
+function makeTicketCanvas(d){
   var fonts=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
   var p=placeOf(d);
-  Promise.all([fonts,p?loadImg(p.src):null,loadImg("assets/lumiere-logo.png")]).then(function(a){
-    var cv=drawTicket(d,a[1],a[2]);
+  return Promise.all([fonts,p?loadImg(p.src):null,loadImg("assets/lumiere-logo.png")]).then(function(a){return drawTicket(d,a[1],a[2])}).catch(function(){return null});
+}
+function openImage(d){
+  makeTicketCanvas(d).then(function(cv){
+    if(!cv){toast("이미지를 만들지 못했어요");return}
     $("sheet-img").src=cv.toDataURL("image/png");
     $("sheet").classList.add("on");
+    var dl=$("sheet-dl"); dl.hidden=inViewer; dl.href=$("sheet-img").src;
     var sb=$("sheet-share"); sb.hidden=true;
     cv.toBlob(function(blob){
       if(!blob||!window.File||!navigator.canShare) return;
@@ -1070,8 +1161,29 @@ function openImage(d){
   });
 }
 var viewData=null;
-$("b-img").onclick=function(){openImage(ticketData())};
-$("b-img2").onclick=function(){if(viewData)openImage(viewData)};
+/* Claude 화면 안에서는 downloads 기능으로 PNG 파일을 바로 저장해요. 그 밖에서는 길게 눌러 저장하는 이미지 창을 띄워요. */
+var DL=null;
+if(window.claude&&typeof window.claude.use==="function"){
+  try{window.claude.use("downloads").then(function(n){DL=n||null}).catch(function(){})}catch(e){}
+}
+function saveTicket(d,file){
+  if(!DL){openImage(d);return}
+  var go=function(blob){
+    if(!blob){openImage(d);return}
+    DL.save({filename:"date-ticket.png",data:blob}).then(function(){toast("티켓 이미지를 저장했어요")},function(e){
+      var c=e&&e.code;
+      if(c==="declined") return;
+      if(c==="rate_limited"){toast("잠시 후 다시 눌러 주세요");return}
+      if(c==="host_unavailable"){toast("이 앱에서는 파일 저장이 안 돼요. 이미지를 길게 눌러 저장해 주세요")}
+      DL=(c==="unavailable"||c==="not_granted"||c==="capability_disabled"||c==="capability_removed")?null:DL;
+      openImage(d);
+    });
+  };
+  if(file){go(file);return}
+  makeTicketCanvas(d).then(function(cv){if(!cv||!cv.toBlob){go(null);return}cv.toBlob(go,"image/png")});
+}
+$("b-img").onclick=function(){var d=ticketData();saveTicket(d,shareFile&&JSON.stringify(d)===shareKey?shareFile:null)};
+$("b-img2").onclick=function(){if(viewData)saveTicket(viewData,null)};
 $("sheet-close").onclick=function(){$("sheet").classList.remove("on")};
 $("b-new").onclick=function(){hist=[];S={from:"",to:"",phone:"",code:"",id:"",d:"",h:"",pl:-1};show("s-home")};
 
